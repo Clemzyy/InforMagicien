@@ -176,8 +176,8 @@ h3 {
   backdrop-filter: blur(18px);
 }
 
-/* Accès TeamViewer placé avant la présentation principale. */
-.teamviewer-quick-access {
+/* Accès rapide à l’outil d’assistance, placé avant la présentation principale. */
+.remote-quick-access {
   position: relative;
   z-index: 5;
   overflow: hidden;
@@ -188,7 +188,7 @@ h3 {
   box-shadow: 0 14px 35px rgba(0, 103, 184, .2);
 }
 
-.teamviewer-quick-access__inner {
+.remote-quick-access__inner {
   min-height: 116px;
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -196,7 +196,7 @@ h3 {
   align-items: center;
 }
 
-.teamviewer-quick-access__mark {
+.remote-quick-access__mark {
   display: grid;
   width: 64px;
   height: 64px;
@@ -207,23 +207,23 @@ h3 {
   box-shadow: 0 12px 28px rgba(0, 56, 103, .22);
 }
 
-.teamviewer-quick-access__mark svg {
+.remote-quick-access__mark svg {
   width: 43px;
   fill: currentColor;
 }
 
-.teamviewer-quick-access__mark rect {
+.remote-quick-access__mark rect {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
 }
 
-.teamviewer-quick-access__copy {
+.remote-quick-access__copy {
   display: grid;
   gap: 2px;
 }
 
-.teamviewer-quick-access__copy > span {
+.remote-quick-access__copy > span {
   color: #dff3ff;
   font-size: .66rem;
   font-weight: 850;
@@ -231,18 +231,18 @@ h3 {
   text-transform: uppercase;
 }
 
-.teamviewer-quick-access__copy > strong {
+.remote-quick-access__copy > strong {
   font-size: 1.45rem;
   letter-spacing: -.025em;
 }
 
-.teamviewer-quick-access__copy p {
+.remote-quick-access__copy p {
   margin: 0;
   color: #e4f4fd;
   font-size: .78rem;
 }
 
-.teamviewer-quick-access__actions {
+.remote-quick-access__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -250,21 +250,21 @@ h3 {
   justify-content: flex-end;
 }
 
-.teamviewer-quick-access__button--ghost {
+.remote-quick-access__button--ghost {
   color: var(--white);
   background: rgba(255, 255, 255, .12);
   border-color: rgba(255, 255, 255, .6);
   box-shadow: none;
 }
 
-.teamviewer-quick-access__button--ghost:hover {
+.remote-quick-access__button--ghost:hover {
   color: #0067b8;
   background: var(--white);
   border-color: var(--white);
   box-shadow: 0 17px 34px rgba(0, 55, 98, .35);
 }
 
-.teamviewer-quick-access__button {
+.remote-quick-access__button {
   min-width: 232px;
   min-height: 68px;
   display: flex;
@@ -280,7 +280,7 @@ h3 {
   transition: color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
-.teamviewer-quick-access__button:hover {
+.remote-quick-access__button:hover {
   color: var(--white);
   background: #005a9e;
   border-color: #8fd9ff;
@@ -288,7 +288,7 @@ h3 {
   transform: translateY(-2px);
 }
 
-.teamviewer-quick-access__button svg {
+.remote-quick-access__button svg {
   flex: 0 0 auto;
   width: 27px;
   fill: none;
@@ -298,16 +298,16 @@ h3 {
   stroke-width: 2;
 }
 
-.teamviewer-quick-access__button span {
+.remote-quick-access__button span {
   display: grid;
   gap: 1px;
 }
 
-.teamviewer-quick-access__button strong {
+.remote-quick-access__button strong {
   font-size: 1.02rem;
 }
 
-.teamviewer-quick-access__button small {
+.remote-quick-access__button small {
   font-size: .61rem;
   font-weight: 700;
   opacity: .78;
@@ -2471,10 +2471,6 @@ h3 {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
-}
-
-.download-card__logo--anydesk {
-  background: #ef443b;
 }
 
 .download-card__badge {
@@ -5130,16 +5126,16 @@ h3 {
     justify-content: center;
   }
 
-  .teamviewer-quick-access__inner {
+  .remote-quick-access__inner {
     grid-template-columns: auto 1fr;
     padding-block: 20px;
   }
 
-  .teamviewer-quick-access__actions {
+  .remote-quick-access__actions {
     grid-column: 1 / -1;
   }
 
-  .teamviewer-quick-access__actions .teamviewer-quick-access__button {
+  .remote-quick-access__actions .remote-quick-access__button {
     flex: 1 1 232px;
   }
 
@@ -5366,36 +5362,36 @@ h3 {
     font-size: 1rem;
   }
 
-  .teamviewer-quick-access__inner {
+  .remote-quick-access__inner {
     grid-template-columns: 1fr;
     gap: 8px;
     padding-block: 12px;
     text-align: center;
   }
 
-  .teamviewer-quick-access__mark {
+  .remote-quick-access__mark {
     display: none;
   }
 
-  .teamviewer-quick-access__copy > strong {
+  .remote-quick-access__copy > strong {
     font-size: 1.08rem;
   }
 
-  .teamviewer-quick-access__copy > span {
+  .remote-quick-access__copy > span {
     font-size: .56rem;
   }
 
-  .teamviewer-quick-access__copy p {
+  .remote-quick-access__copy p {
     display: none;
   }
 
-  .teamviewer-quick-access__actions {
+  .remote-quick-access__actions {
     flex-wrap: nowrap;
     gap: 8px;
     align-items: stretch;
   }
 
-  .teamviewer-quick-access__button {
+  .remote-quick-access__button {
     flex: 1 1 0;
     min-width: 0;
     min-height: 46px;
@@ -5404,15 +5400,15 @@ h3 {
     padding: 7px 8px;
   }
 
-  .teamviewer-quick-access__button svg {
+  .remote-quick-access__button svg {
     width: 20px;
   }
 
-  .teamviewer-quick-access__button strong {
+  .remote-quick-access__button strong {
     font-size: .78rem;
   }
 
-  .teamviewer-quick-access__button small {
+  .remote-quick-access__button small {
     display: none;
   }
 
