@@ -6201,17 +6201,14 @@ h3 {
   }
 }
 
-
 /* ------------------------------------------------------------------
-   Teleassistance : outil maison + animation d'installation
-   L'etat de base de chaque element correspond a la FIN de l'animation,
-   pour que la fenetre reste lisible quand les animations sont coupees.
+   Teleassistance : outil maison + capture animee de l'installation
 ------------------------------------------------------------------- */
 .remote-offer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 24px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .install-demo {
@@ -6221,221 +6218,14 @@ h3 {
   margin: 0;
 }
 
-.install-demo__stage {
-  position: relative;
-  flex: 1 1 auto;
-  display: grid;
-  place-items: center;
-  padding: 26px 22px 34px;
-  background:
-    radial-gradient(circle at 20% 15%, rgba(61, 214, 208, .18), transparent 55%),
-    linear-gradient(150deg, var(--navy-950) 0%, var(--navy-800) 100%);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  animation: install-stage 12s ease-in-out infinite;
-}
-
-.install-demo__window {
-  position: relative;
-  width: min(300px, 100%);
-  color: var(--ink);
-  background: var(--white);
-  border-radius: 14px;
-  box-shadow: 0 18px 40px rgba(4, 14, 26, .38);
-  overflow: hidden;
-}
-
-.install-demo__bar {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  padding: 9px 12px;
-  background: var(--soft);
-  border-bottom: 1px solid var(--line);
-}
-
-.install-demo__bar i {
-  width: 7px;
-  height: 7px;
-  background: #c6d2db;
-  border-radius: 50%;
-}
-
-.install-demo__bar span {
-  margin-left: 6px;
-  color: var(--muted);
-  font-size: .62rem;
-  font-weight: 800;
-  letter-spacing: .02em;
-}
-
-.install-demo__body {
-  display: grid;
-  gap: 7px;
-  padding: 14px 14px 16px;
-}
-
-.install-demo__label {
-  margin: 0;
-  color: var(--muted);
-  font-size: .6rem;
-  font-weight: 800;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-
-.install-demo__field {
-  display: flex;
-  min-height: 30px;
-  align-items: center;
-  padding: 0 9px;
-  background: var(--white);
-  border: 1.5px solid var(--blue-500);
-  border-radius: 8px;
-  box-shadow: 0 0 0 3px rgba(59, 123, 255, .14);
-}
-
-.install-demo__typed {
-  display: inline-block;
-  max-width: 100%;
-  width: 100%;
-  overflow: hidden;
-  font-size: .82rem;
-  font-weight: 700;
-  white-space: nowrap;
-  animation: install-typed 12s steps(22, end) infinite;
-}
-
-.install-demo__caret {
-  flex: 0 0 auto;
-  width: 1.5px;
-  height: 15px;
-  margin-left: 1px;
-  opacity: 0;
-  animation: install-caret-show 12s linear infinite, install-caret-blink .9s steps(1, end) infinite;
-}
-
-.install-demo__cta {
-  margin-top: 2px;
-  padding: 8px 10px;
-  color: var(--white);
-  font-size: .76rem;
-  font-weight: 850;
-  text-align: center;
-  background: var(--blue-600);
-  border-radius: 8px;
-  animation: install-cta 12s ease-in-out infinite;
-}
-
-.install-demo__progress {
-  height: 5px;
-  margin-top: 3px;
-  background: var(--line);
-  border-radius: 99px;
-  opacity: 0;
-  overflow: hidden;
-  animation: install-progress-box 12s linear infinite;
-}
-
-.install-demo__progress i {
+.install-demo img {
   display: block;
   width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--cyan-400), var(--blue-500));
-  border-radius: 99px;
-  animation: install-progress 12s linear infinite;
-}
-
-.install-demo__status {
-  margin: 0;
-  color: var(--muted);
-  font-size: .64rem;
-  font-weight: 700;
-  opacity: 0;
-  animation: install-status 12s linear infinite;
-}
-
-.install-demo__done {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  margin: 0;
-  color: #1f7a4d;
-  font-size: .68rem;
-  font-weight: 850;
-  animation: install-done 12s ease-out infinite;
-}
-
-.install-demo__done b {
-  display: grid;
-  width: 15px;
-  height: 15px;
-  place-items: center;
-  color: var(--navy-950);
-  font-size: .6rem;
-  background: var(--lime-400);
-  border-radius: 50%;
-}
-
-.install-demo__pointer {
-  position: absolute;
-  left: 26%;
-  top: 44%;
-  width: 13px;
-  height: 13px;
-  background: rgba(7, 24, 42, .72);
-  border: 2px solid var(--white);
-  border-radius: 50%;
-  box-shadow: 0 3px 8px rgba(4, 14, 26, .4);
-  opacity: 0;
-  animation: install-pointer 12s ease-in-out infinite;
-}
-
-.install-demo__notify {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  max-width: calc(100% - 28px);
-  padding: 9px 12px;
-  color: var(--white);
-  background: rgba(7, 24, 42, .92);
-  border: 1px solid rgba(183, 237, 104, .5);
-  border-radius: 12px;
-  box-shadow: 0 12px 26px rgba(4, 14, 26, .45);
-  animation: install-notify 12s ease-out infinite;
-}
-
-.install-demo__notify-icon {
-  display: grid;
-  flex: 0 0 auto;
-  width: 19px;
-  height: 19px;
-  place-items: center;
-  color: var(--navy-950);
-  font-size: .68rem;
-  font-weight: 900;
-  background: var(--lime-400);
-  border-radius: 50%;
-}
-
-.install-demo__notify-copy {
-  display: grid;
-  gap: 1px;
-  min-width: 0;
-}
-
-.install-demo__notify-copy strong {
-  font-size: .72rem;
-}
-
-.install-demo__notify-copy small {
-  color: var(--cyan-300);
-  font-size: .62rem;
-  font-weight: 700;
+  height: auto;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .install-demo figcaption {
@@ -6455,96 +6245,8 @@ h3 {
   border-radius: 6px;
 }
 
-@keyframes install-stage {
-  0% { opacity: 0; }
-  2%, 94% { opacity: 1; }
-  99%, 100% { opacity: 0; }
-}
-
-@keyframes install-typed {
-  0%, 5% { width: 0; }
-  22%, 98% { width: 100%; }
-  100% { width: 0; }
-}
-
-@keyframes install-caret-show {
-  0%, 23% { opacity: 1; }
-  25%, 100% { opacity: 0; }
-}
-
-@keyframes install-caret-blink {
-  0%, 49% { background: var(--ink); }
-  50%, 100% { background: transparent; }
-}
-
-@keyframes install-cta {
-  0%, 31% { transform: none; background: var(--blue-600); }
-  34% { transform: scale(.955); background: #1552cf; }
-  37%, 100% { transform: none; background: var(--blue-600); }
-}
-
-@keyframes install-progress-box {
-  0%, 34% { opacity: 0; }
-  37%, 64% { opacity: 1; }
-  69%, 100% { opacity: 0; }
-}
-
-@keyframes install-progress {
-  0%, 36% { width: 0; }
-  62%, 100% { width: 100%; }
-}
-
-@keyframes install-status {
-  0%, 35% { opacity: 0; }
-  38%, 63% { opacity: 1; }
-  67%, 100% { opacity: 0; }
-}
-
-@keyframes install-done {
-  0%, 65% { opacity: 0; transform: translateY(5px); }
-  72%, 100% { opacity: 1; transform: none; }
-}
-
-@keyframes install-pointer {
-  0%, 18% { left: 26%; top: 44%; opacity: 0; transform: none; }
-  22% { left: 26%; top: 44%; opacity: .9; transform: none; }
-  31% { left: 48%; top: 61%; opacity: .9; transform: none; }
-  34% { left: 48%; top: 61%; opacity: .9; transform: scale(.78); }
-  40% { left: 48%; top: 61%; opacity: 0; transform: none; }
-  41%, 100% { opacity: 0; }
-}
-
-@keyframes install-notify {
-  0%, 73% { opacity: 0; transform: translateY(9px) scale(.97); }
-  80%, 100% { opacity: 1; transform: none; }
-}
-
 @media (max-width: 860px) {
   .remote-offer {
     grid-template-columns: 1fr;
-  }
-
-  .install-demo__stage {
-    padding: 22px 18px 30px;
-  }
-}
-
-@media (max-width: 620px) {
-  .install-demo__notify {
-    right: 10px;
-    bottom: 10px;
-    padding: 8px 10px;
-  }
-}
-
-/* Mouvement reduit : la fenetre reste affichee dans son etat final. */
-@media (prefers-reduced-motion: reduce) {
-  .install-demo__stage,
-  .install-demo__stage * {
-    animation: none !important;
-  }
-
-  .install-demo__caret {
-    opacity: 0;
   }
 }

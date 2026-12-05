@@ -9,3 +9,6 @@ capture/courriers-essai.txt
 capture/LISEZMOI.md
 capture/schema.sql
 capture/tests/
+
+# Outils locaux Claude Code : jamais deployes sur OVH
+.claude/
