@@ -262,8 +262,8 @@
   }
   </script>
 
-  <link rel="preload" href="styles.css?v=20261106-1" as="style">
-  <link rel="stylesheet" href="styles.css?v=20261106-1">
+  <link rel="preload" href="styles.css?v=20261205-1" as="style">
+  <link rel="stylesheet" href="styles.css?v=20261205-1">
   <script src="script.js?v=20260727-14" defer></script>
   <script src="analytics.js?v=20260727-1" defer></script>
 </head>
@@ -318,7 +318,7 @@
 
   <main id="contenu">
     <!-- Pense-bête : attendu que ce téléchargement est indiqué par téléphone, le laisser bien visible. -->
-    <section class="teamviewer-quick-access" aria-label="Quick download of the TeamViewer tools">
+    <section class="teamviewer-quick-access" aria-label="Quick download of the remote support tool">
       <div class="container teamviewer-quick-access__inner">
         <span class="teamviewer-quick-access__mark" aria-hidden="true">
           <svg viewBox="0 0 44 44">
@@ -328,21 +328,15 @@
         </span>
         <div class="teamviewer-quick-access__copy">
           <span>Remote support</span>
-          <strong>TeamViewer</strong>
-          <p>QuickSupport for immediate help, with nothing to install. Host for permanent access, set up together with you.</p>
+          <strong>Assistance InforMagicien</strong>
+          <p>Your first name and surname are all it takes: the tool installs itself and sends us your details. Nothing to configure, no code to read out.</p>
         </div>
         <div class="teamviewer-quick-access__actions">
-          <a class="teamviewer-quick-access__button" href="assets/TeamViewer_QuickSupport_Informagicien.exe" download aria-label="Download TeamViewer QuickSupport for Windows">
+          <a class="teamviewer-quick-access__button" href="assets/Assistance-InforMagicien.exe" download aria-label="Download the Assistance InforMagicien tool for Windows">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/>
           </svg>
-            <span><strong>QuickSupport</strong><small>Immediate help · 15.2 MB</small></span>
-          </a>
-          <a class="teamviewer-quick-access__button teamviewer-quick-access__button--ghost" href="assets/TeamViewer_Host_Informagicien.exe" download aria-label="Download TeamViewer Host for Windows">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/>
-          </svg>
-            <span><strong>Host</strong><small>Permanent access · 16.8 MB</small></span>
+            <span><strong>Download</strong><small>Windows · 26.9 MB</small></span>
           </a>
         </div>
       </div>
@@ -608,9 +602,9 @@
         <div class="remote-support__heading reveal">
           <div>
             <p class="eyebrow">Remote support</p>
-            <h2>Download the right tool, then call us.</h2>
+            <h2>One single tool, two words to type.</h2>
           </div>
-          <p>Downloading a tool alone gives no one access to your computer. For a one-off session, you remain in control of the connection. TeamViewer Host should only be installed after we have agreed it together.</p>
+          <p>Downloading the tool alone gives no one access to your computer. You remain in control of the connection and can end it at any time. Only run this tool if you asked for support yourself.</p>
         </div>
 
         <aside class="remote-safety reveal" aria-label="Remote-support safety instructions">
@@ -622,11 +616,11 @@
           </span>
           <div>
             <strong>Your safety comes first</strong>
-            <p>Only open these tools if you requested support yourself. If someone calls you unexpectedly, hang up and call InforMagicien back on <a href="tel:+33645768784">06 45 76 87 84</a>. We will never ask for your banking details or passwords.</p>
+            <p>Only open this tool if you requested support yourself. If someone calls you unexpectedly, hang up and call InforMagicien back on <a href="tel:+33645768784">06 45 76 87 84</a>. We will never ask for your banking details or passwords.</p>
           </div>
         </aside>
 
-        <div class="download-grid">
+        <div class="remote-offer">
           <article class="download-card download-card--recommended reveal">
             <div class="download-card__top">
               <span class="download-card__logo" aria-hidden="true">
@@ -635,83 +629,56 @@
                   <path d="m6 16 5-4v3h10v-3l5 4-5 4v-3H11v3l-5-4Z"/>
                 </svg>
               </span>
-              <span class="download-card__badge">Recommended</span>
+              <span class="download-card__badge">%(badge)s</span>
             </div>
-            <p class="download-card__vendor">TeamViewer · Module InforMagicien</p>
-            <h3>QuickSupport</h3>
-            <p>For a one-off session, with no installation on your computer.</p>
+            <p class="download-card__vendor">%(vendor)s</p>
+            <h3>Assistance InforMagicien</h3>
+            <p>%(lead)s</p>
             <ul>
-              <li>Ready to use</li>
-              <li>Tell us the ID and code shown on screen</li>
-              <li>Close it when the session ends</li>
+              <li>%(li1)s</li>
+              <li>%(li2)s</li>
+              <li>%(li3)s</li>
             </ul>
-            <a class="download-button" href="assets/TeamViewer_QuickSupport_Informagicien.exe" download>
+            <a class="download-button" href="assets/Assistance-InforMagicien.exe" download>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/>
               </svg>
-              <span><strong>Download for Windows</strong><small>15.2 MB · No installation</small></span>
+              <span><strong>%(btn)s</strong><small>%(btnsmall)s</small></span>
             </a>
           </article>
 
-          <article class="download-card reveal">
-            <div class="download-card__top">
-              <span class="download-card__logo" aria-hidden="true">
-                <svg viewBox="0 0 32 32">
-                  <rect x="2" y="5" width="28" height="22" rx="4"/>
-                  <path d="m6 16 5-4v3h10v-3l5 4-5 4v-3H11v3l-5-4Z"/>
-                </svg>
-              </span>
-              <span class="download-card__badge download-card__badge--caution">By recommendation</span>
+          <figure class="install-demo reveal" role="img" aria-label="%(demoaria)s">
+            <div class="install-demo__stage" aria-hidden="true">
+              <div class="install-demo__window">
+                <div class="install-demo__bar"><i></i><i></i><i></i><span>%(winttl)s</span></div>
+                <div class="install-demo__body">
+                  <p class="install-demo__label">%(label)s</p>
+                  <div class="install-demo__field">
+                    <span class="install-demo__typed">%(typed)s</span><b class="install-demo__caret"></b>
+                  </div>
+                  <div class="install-demo__cta">%(cta)s</div>
+                  <div class="install-demo__progress"><i></i></div>
+                  <p class="install-demo__status">%(progress)s</p>
+                  <p class="install-demo__done"><b>✓</b>%(done)s</p>
+                </div>
+                <span class="install-demo__pointer"></span>
+              </div>
+              <div class="install-demo__notify">
+                <span class="install-demo__notify-icon">✓</span>
+                <span class="install-demo__notify-copy"><strong>%(notifttl)s</strong><small>%(notifsub)s</small></span>
+              </div>
             </div>
-            <p class="download-card__vendor">TeamViewer · Module InforMagicien</p>
-            <h3>TeamViewer Host</h3>
-            <p>For regular support requiring a complete, lasting installation.</p>
-            <ul>
-              <li>Installed on the computer</li>
-              <li>Only for support we have agreed together</li>
-              <li>Never install it after an unexpected call</li>
-            </ul>
-            <a class="download-button download-button--secondary" href="assets/TeamViewer_Host_Informagicien.exe" download>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/>
-              </svg>
-              <span><strong>Download for Windows</strong><small>16.8 MB · Full installation</small></span>
-            </a>
-          </article>
-
-          <article class="download-card reveal">
-            <div class="download-card__top">
-              <span class="download-card__logo download-card__logo--anydesk" aria-hidden="true">
-                <svg viewBox="0 0 32 32">
-                  <path d="m2 16 9-11 9 11-9 11L2 16Zm12 0 9-11 7 8.5v5L23 27l-9-11Z"/>
-                </svg>
-              </span>
-              <span class="download-card__badge download-card__badge--neutral">Alternative</span>
-            </div>
-            <p class="download-card__vendor">AnyDesk · Standard version</p>
-            <h3>AnyDesk portable</h3>
-            <p>An alternative with no installation, to use only if we recommend it.</p>
-            <ul>
-              <li>Portable version 8.1</li>
-              <li>No installation required</li>
-              <li>Closing it ends the session</li>
-            </ul>
-            <a class="download-button download-button--secondary" href="assets/AnyDesk_portable.exe" download>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/>
-              </svg>
-              <span><strong>Download for Windows</strong><small>4.8 MB · No installation</small></span>
-            </a>
-          </article>
+            <figcaption>%(caption)s</figcaption>
+          </figure>
         </div>
 
         <ol class="remote-howto reveal">
-          <li><span>1</span><div><strong>Download</strong><p>Choose QuickSupport unless we tell you otherwise.</p></div></li>
-          <li><span>2</span><div><strong>Open the file</strong><p>Windows may ask you to confirm that it can run.</p></div></li>
-          <li><span>3</span><div><strong>Call us</strong><p>Give the code shown only to InforMagicien.</p></div></li>
+          <li><span>1</span><div><strong>%(s1t)s</strong><p>%(s1p)s</p></div></li>
+          <li><span>2</span><div><strong>%(s2t)s</strong><p>%(s2p)s</p></div></li>
+          <li><span>3</span><div><strong>%(s3t)s</strong><p>%(s3p)s</p></div></li>
         </ol>
 
-        <p class="download-verification">Windows files checked on 20 July 2026: valid publisher signatures and no detections from Microsoft Defender. <a href="assets/SHA256SUMS.txt">View the SHA-256 checksums</a>.</p>
+        <p class="download-verification">%(verif)s <code>3392801BEE5CD7F9A7D16FC03AC6C64724EDC9369CBCEE589FD1DD069D62C19E</code> <a href="assets/SHA256.txt">View the checksum file</a>.</p>
       </div>
     </section>
 
