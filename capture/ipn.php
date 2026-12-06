@@ -14,7 +14,7 @@ try {
         log_line('Notification refusée : PayPal ne la reconnaît pas');
         exit;
     }
-    handle_ipn($_POST);
+    handle_ipn(ipn_fields($raw));
 } catch (Throwable $e) {
     log_line('ERREUR : ' . $e->getMessage());
     // 500 : PayPal renverra la notification plus tard.

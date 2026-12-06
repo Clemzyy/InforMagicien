@@ -4,28 +4,15 @@ document.documentElement.classList.add("js");
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
 
-// L'ordre visuel suit le parcours naturel : services, tarifs, interventions, matériel puis présentation locale.
-const servicesSection = document.querySelector("#services");
-const pricingSection = document.querySelector("#tarifs");
-const interventionsSection = document.querySelector("#interventions");
-const equipmentSection = document.querySelector("#materiel");
-const aboutSection = document.querySelector("#a-propos");
-
-if (servicesSection && pricingSection && interventionsSection) {
-  servicesSection.after(pricingSection);
-  pricingSection.after(interventionsSection);
-}
-
-if (equipmentSection && aboutSection) {
-  equipmentSection.after(aboutSection);
-}
 const toast = document.querySelector("#toast");
 
-function closeMenu() {
+function closeMenu({ returnFocus = false } = {}) {
   if (!navToggle || !siteNav) return;
+  const wasOpen = navToggle.getAttribute("aria-expanded") === "true";
   navToggle.setAttribute("aria-expanded", "false");
   siteNav.classList.remove("is-open");
   document.body.classList.remove("nav-open");
+  if (returnFocus && wasOpen) navToggle.focus();
 }
 
 if (navToggle && siteNav) {
@@ -37,11 +24,11 @@ if (navToggle && siteNav) {
   });
 
   siteNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
+    link.addEventListener("click", () => closeMenu());
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape") closeMenu({ returnFocus: true });
   });
 }
 
@@ -495,7 +482,11 @@ function blockGoogleMap() {
 }
 
 function closeCookiePanel() {
-  if (cookiePanel) cookiePanel.hidden = true;
+  if (!cookiePanel) return;
+  const hadFocus = cookiePanel.contains(document.activeElement);
+  cookiePanel.hidden = true;
+  // Le bouton cliqué disparaît avec le bandeau : le focus repart du contenu principal.
+  if (hadFocus) document.querySelector("main")?.focus({ preventScroll: true });
 }
 
 function acceptGoogleMap() {
@@ -545,6 +536,20 @@ if (contactForm) {
   const submitLabel = contactForm.querySelector(".form__submit-label");
   const errorMessage = contactForm.querySelector(".form-error");
   const startedAt = contactForm.querySelector('[name="form_started_at"]');
+  const successHeading = successPanel?.querySelector("h3");
+  const english = document.documentElement.lang === "en";
+  const formText = english
+    ? {
+        sending: "Sending…",
+        send: "Send my request",
+        failed: "Sending failed. Please try again in a few moments, or call 06 45 76 87 84.",
+      }
+    : {
+        sending: "Envoi en cours…",
+        send: "Envoyer ma demande",
+        failed: "L’envoi a échoué. Veuillez réessayer dans quelques instants.",
+      };
+  successHeading?.setAttribute("tabindex", "-1");
 
   const resetStartedAt = () => {
     if (startedAt) startedAt.value = String(Date.now());
@@ -558,8 +563,12 @@ if (contactForm) {
 
   const showFormError = (message) => {
     if (!errorMessage) return;
-    errorMessage.textContent = message;
+    // La zone d'alerte est d'abord affichée, puis remplie : les lecteurs d'écran annoncent alors le texte.
     errorMessage.hidden = false;
+    errorMessage.textContent = "";
+    window.requestAnimationFrame(() => {
+      errorMessage.textContent = message;
+    });
   };
 
   resetStartedAt();
@@ -577,7 +586,7 @@ if (contactForm) {
     const formData = new FormData(contactForm);
     contactForm.classList.add("is-sending");
     setFormDisabled(true);
-    if (submitLabel) submitLabel.textContent = "Envoi en cours…";
+    if (submitLabel) submitLabel.textContent = formText.sending;
 
     try {
       const response = await fetch(contactForm.action, {
@@ -591,12 +600,12 @@ if (contactForm) {
       const result = await response.json().catch(() => null);
 
       if (!response.ok || !result?.ok) {
-        throw new Error(result?.message || "L’envoi a échoué. Veuillez réessayer dans quelques instants.");
+        // Les messages du serveur sont en français : la page anglaise garde son propre texte.
+        throw new Error((!english && result?.message) || formText.failed);
       }
 
       contactForm.classList.remove("is-sending");
       contactForm.classList.add("is-sent");
-      successPanel?.setAttribute("aria-hidden", "false");
       window.pc32Track?.("demande_contact", { method: "formulaire" });
       contactForm.reset();
       resetStartedAt();
@@ -606,28 +615,35 @@ if (contactForm) {
           behavior: "auto",
           block: "center",
         });
+        // Le bouton d'envoi désactivé avait le focus : il passe au titre du message de réussite, qui est lu.
+        successHeading?.focus({ preventScroll: true });
       });
     } catch (error) {
       contactForm.classList.remove("is-sending");
       setFormDisabled(false);
-      if (submitLabel) submitLabel.textContent = "Envoyer ma demande";
-      showFormError(error instanceof Error ? error.message : "L’envoi a échoué. Veuillez réessayer.");
+      if (submitLabel) submitLabel.textContent = formText.send;
+      showFormError(error instanceof Error ? error.message : formText.failed);
     }
   });
 
   editRequestButton?.addEventListener("click", () => {
     contactForm.classList.remove("is-sent");
-    successPanel?.setAttribute("aria-hidden", "true");
     setFormDisabled(false);
-    if (submitLabel) submitLabel.textContent = "Envoyer ma demande";
+    if (submitLabel) submitLabel.textContent = formText.send;
     resetStartedAt();
+    contactForm.querySelector("input:not([type=hidden]):not([tabindex='-1'])")?.focus();
   });
 }
 
 window.addEventListener("load", () => {
   if (!window.location.hash || window.location.hash === "#") return;
 
-  const target = document.querySelector(window.location.hash);
+  let target = null;
+  try {
+    target = document.querySelector(window.location.hash);
+  } catch {
+    return; // ancre invalide dans l'adresse : on ne fait rien
+  }
   if (!target) return;
 
   window.requestAnimationFrame(() => {

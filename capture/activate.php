@@ -22,8 +22,10 @@ try {
     $pdo = db();
     $ip = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . $c['salt']);
 
-    // Freinage de ceux qui devinent des clés.
-    $pdo->prepare('DELETE FROM essais WHERE tried_at < ?')->execute([gmdate('Y-m-d H:i:s', time() - 86400)]);
+    // Freinage de ceux qui devinent des clés. Le ménage des vieux essais n'a lieu qu'une fois sur cinquante.
+    if (random_int(1, 50) === 1) {
+        $pdo->prepare('DELETE FROM essais WHERE tried_at < ?')->execute([gmdate('Y-m-d H:i:s', time() - 86400)]);
+    }
     $count = $pdo->prepare('SELECT COUNT(*) FROM essais WHERE ip = ? AND tried_at >= ?');
     $count->execute([$ip, gmdate('Y-m-d H:i:s', time() - 3600)]);
     if ((int) $count->fetchColumn() >= (int) $c['max_failures_per_hour']) {
@@ -49,6 +51,10 @@ try {
         reply(['ok' => false, 'error' => 'revoked']);
     }
 
+    // Verrou sur la clé pendant le contrôle : des activations envoyées en même temps ne peuvent pas
+    // dépasser ensemble la limite d'ordinateurs.
+    $pdo->beginTransaction();
+    $pdo->prepare('SELECT id FROM licences WHERE id = ? FOR UPDATE')->execute([$licence['id']]);
     $known = $pdo->prepare('SELECT id FROM activations WHERE licence_id = ? AND machine = ?');
     $known->execute([$licence['id'], $machine]);
     if ($known->fetch()) {
@@ -60,6 +66,7 @@ try {
         // Limite propre à la clé (colonne facultative max_machines), sinon celle de config.php.
         $limit = (int) ($licence['max_machines'] ?? $c['max_machines']);
         if ((int) $used->fetchColumn() >= $limit) {
+            $pdo->rollBack();
             log_line('Clé #' . $licence['id'] . ' : refus, ' . $limit . ' ordinateur(s) déjà activé(s)');
             reply(['ok' => false, 'error' => 'limit']);
         }
@@ -67,6 +74,7 @@ try {
             ->execute([$licence['id'], $machine, now(), now()]);
         log_line('Clé #' . $licence['id'] . ' activée sur un nouvel ordinateur');
     }
+    $pdo->commit();
     reply(['ok' => true, 'token' => make_token($licence['holder'], $machine), 'holder' => $licence['holder']]);
 } catch (Throwable $e) {
     log_line('ERREUR activation : ' . $e->getMessage());

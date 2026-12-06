@@ -274,7 +274,11 @@ function make_token(string $holder, string $machine): string
     return 'CAPT1-' . b64url($payload) . '.' . b64url(sodium_crypto_sign_detached($payload, $secret));
 }
 
-/** Confirme auprès de PayPal qu'une notification est authentique (elle lui est renvoyée telle quelle). */
+/**
+ * Confirme auprès de PayPal qu'une notification est authentique (elle lui est renvoyée telle quelle).
+ * Renvoie true (VERIFIED) ou false (INVALID). Si PayPal est injoignable, lève une exception : ipn.php répond
+ * alors 500 et PayPal renverra la notification plus tard, au lieu de perdre le don.
+ */
 function paypal_confirms(string $rawBody): bool
 {
     $curl = curl_init(cfg()['paypal_verify_url']);
@@ -282,12 +286,34 @@ function paypal_confirms(string $rawBody): bool
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => 'cmd=_notify-validate&' . $rawBody,
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 20,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 10,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
         CURLOPT_HTTPHEADER => ['Connection: Close', 'User-Agent: CapTure-IPN'],
     ]);
     $answer = curl_exec($curl);
+    $status = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    $error = curl_error($curl);
     curl_close($curl);
-    return is_string($answer) && trim($answer) === 'VERIFIED';
+    if (!is_string($answer) || $status !== 200) {
+        throw new RuntimeException('PayPal injoignable pour la vérification (' . ($error !== '' ? $error : "HTTP $status") . ')');
+    }
+    return trim($answer) === 'VERIFIED';
+}
+
+/** Décode le corps brut d'une notification, sans passer par $_POST que max_input_vars peut tronquer. */
+function ipn_fields(string $rawBody): array
+{
+    $fields = [];
+    foreach (explode('&', $rawBody) as $pair) {
+        if ($pair === '') {
+            continue;
+        }
+        [$key, $value] = array_pad(explode('=', $pair, 2), 2, '');
+        $fields[urldecode($key)] = urldecode($value);
+    }
+    return $fields;
 }
 
 /** PayPal envoie les textes dans le jeu de caractères du champ « charset » (souvent windows-1252) : on passe en UTF-8. */
@@ -339,6 +365,16 @@ function handle_ipn(array $p): void
         }
         return;
     }
+    if ($status === 'Canceled_Reversal') {
+        // Litige clos en faveur du vendeur : la clé révoquée lors de la contestation redevient valable.
+        $parent = trim((string) ($p['parent_txn_id'] ?? ''));
+        $licence = $parent === '' ? null : find_licence_by_txn($parent);
+        if ($licence !== null && $licence['revoked_at'] !== null) {
+            db()->prepare('UPDATE licences SET revoked_at = NULL WHERE id = ?')->execute([$licence['id']]);
+            log_line("Clé rétablie après un litige clos ($parent)");
+        }
+        return;
+    }
     if ($status !== 'Completed') {
         return;
     }
@@ -365,8 +401,16 @@ function handle_ipn(array $p): void
             $licence = create_licence($email, $holder, $txn, $amount, $c['currency']);
             log_line("Clé créée pour " . mask_email($email) . " ($txn)");
         } catch (PDOException $e) {
+            // 1062 : la transaction a déjà sa clé (notification reçue deux fois en même temps).
+            // Toute autre erreur est une vraie panne : on la remonte, ipn.php répond 500 et PayPal réessaiera.
+            if ((int) ($e->errorInfo[1] ?? 0) !== 1062) {
+                throw $e;
+            }
             log_line("Clé non créée ($txn) : transaction déjà traitée");
-            return;
+            $licence = find_licence_by_txn($txn);
+            if ($licence === null) {
+                return;
+            }
         }
     }
     if ($licence['mail_sent_at'] === null) {

@@ -205,8 +205,7 @@ if ($email !== '') {
     $headers['Reply-To'] = $email;
 }
 
-$dryRun = getenv('PC32_FORM_DRY_RUN') === '1';
-$sent = $dryRun || @mail(RECIPIENT, $encodedSubject, $body, $headers);
+$sent = @mail(RECIPIENT, $encodedSubject, $body, $headers);
 
 if (!$sent) {
     error_log('Échec de la fonction mail() pour le formulaire pc32.fr');

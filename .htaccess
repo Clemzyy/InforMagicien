@@ -1,6 +1,8 @@
 # Informagicien / pc32.fr — protections Apache pour l'hébergement OVHcloud
 
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
 Options -Indexes
 ServerSignature Off
 LimitRequestBody 32768
@@ -17,6 +19,13 @@ LimitRequestBody 32768
   RewriteCond %{HTTP_HOST} !^www\.pc32\.fr$ [NC]
   RewriteRule ^ https://www.pc32.fr%{REQUEST_URI} [R=301,L,NE]
 
+  # Une seule adresse pour l'accueil : / et non /index.html (THE_REQUEST évite la boucle avec DirectoryIndex).
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/index\.html[\s?]
+  RewriteRule ^index\.html$ https://www.pc32.fr/ [R=301,L]
+
+  # Dossier Ayurveda retiré le 6 décembre 2026 : « 410 Gone » pour que les moteurs l'oublient.
+  RewriteRule ^(?:amir-ayurveda|ayurveda-debunk|ayurveda-sources)\.html$ - [G,L]
+
   # Le site ne nécessite que GET, HEAD et le POST du formulaire.
   RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|POST)$ [NC]
   RewriteRule ^ - [R=405,L]
@@ -27,7 +36,7 @@ LimitRequestBody 32768
 </IfModule>
 
 # Empêche l'accès web aux fichiers de configuration, sauvegardes et journaux.
-<FilesMatch "^(?:\.ovhconfig|\.user\.ini|composer\.(?:json|lock)|package(?:-lock)?\.json)$">
+<FilesMatch "^(?:\.ovhconfig|\.user\.ini|\.gitignore|composer\.(?:json|lock)|package(?:-lock)?\.json)$">
   Require all denied
 </FilesMatch>
 
@@ -61,6 +70,8 @@ LimitRequestBody 32768
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
@@ -88,8 +99,13 @@ LimitRequestBody 32768
     Header always set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  <FilesMatch "\.(?:png|jpe?g|gif|svg|webp|ico|woff2?)$">
+  <FilesMatch "\.(?:png|jpe?g|gif|svg|webp|ico|woff2?|mp4|webm)$">
     Header always set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # Les scripts PHP répondent à des formulaires et à PayPal : rien à indexer.
+  <FilesMatch "\.php$">
+    Header always set X-Robots-Tag "noindex, nofollow"
   </FilesMatch>
 
   <FilesMatch "\.exe$">

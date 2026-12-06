@@ -28,6 +28,25 @@
   box-sizing: border-box;
 }
 
+/* Un élément marqué hidden reste caché, même quand une classe lui donne un display. */
+[hidden] {
+  display: none !important;
+}
+
+/* Anneau de focus commun : bleu doublé de blanc, lisible sur fond clair comme sur fond sombre. */
+:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--white);
+}
+
+/* Le contenu principal reçoit le focus par script (lien d'évitement, bandeau cookies) : pas d'anneau géant. */
+main:focus,
+main:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
 html {
   scroll-behavior: auto;
   scroll-padding-top: 100px;
@@ -51,6 +70,10 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+img {
+  height: auto;
 }
 
 a {
@@ -183,8 +206,8 @@ h3 {
   overflow: hidden;
   color: var(--white);
   background:
-    radial-gradient(circle at 15% 50%, rgba(255, 255, 255, .18), transparent 24%),
-    linear-gradient(115deg, #0067b8 0%, #0e8ee9 58%, #11a4ef 100%);
+    radial-gradient(circle at 15% 50%, rgba(255, 255, 255, .1), transparent 24%),
+    linear-gradient(115deg, #00569b 0%, #0067b8 58%, #0a6fc2 100%);
   box-shadow: 0 14px 35px rgba(0, 103, 184, .2);
 }
 
@@ -224,7 +247,7 @@ h3 {
 }
 
 .remote-quick-access__copy > span {
-  color: #dff3ff;
+  color: var(--white);
   font-size: .66rem;
   font-weight: 850;
   letter-spacing: .1em;
@@ -238,7 +261,7 @@ h3 {
 
 .remote-quick-access__copy p {
   margin: 0;
-  color: #e4f4fd;
+  color: var(--white);
   font-size: .78rem;
 }
 
@@ -1162,7 +1185,7 @@ h3 {
   position: absolute;
   top: 28px;
   right: 29px;
-  color: #b1bec9;
+  color: #687889;
   font-size: .65rem;
   font-weight: 800;
   letter-spacing: .1em;
@@ -1222,12 +1245,16 @@ h3 {
 }
 
 .service-card__demo:hover span,
+.service-card__demo {
+  min-height: 24px;
+}
+
 .service-card__demo:focus-visible span {
   transform: translateX(5px);
 }
 
 .service-card__demo:focus-visible {
-  outline: 3px solid rgba(59, 123, 255, .28);
+  outline: 3px solid var(--blue-600);
   outline-offset: 6px;
   border-radius: 4px;
 }
@@ -1250,7 +1277,7 @@ h3 {
 }
 
 .service-card--featured .service-card__number {
-  color: #668098;
+  color: #8aa0b5;
 }
 
 /* Présentations animées des services */
@@ -1320,7 +1347,7 @@ h3 {
 }
 
 .service-modal__close:focus-visible {
-  outline: 3px solid var(--lime-400);
+  outline: 3px solid var(--blue-600);
   outline-offset: 3px;
 }
 
@@ -2635,8 +2662,8 @@ h3 {
 
 .download-verification {
   margin: 0;
-  color: #8fa7ba;
-  font-size: .66rem;
+  color: #526274;
+  font-size: .72rem;
   text-align: center;
 }
 
@@ -3331,7 +3358,7 @@ h3 {
 }
 
 .route-button:focus-visible {
-  outline: 3px solid rgba(30, 102, 245, .28);
+  outline: 3px solid var(--blue-600);
   outline-offset: 3px;
 }
 
@@ -3777,7 +3804,7 @@ h3 {
   padding: 13px 14px;
   color: var(--ink);
   background: #f7f9fa;
-  border: 1px solid #dce5e9;
+  border: 1px solid #7d8d9b;
   border-radius: 9px;
   outline: 0;
   font-size: .8rem;
@@ -3803,8 +3830,8 @@ h3 {
 .contact-form select:focus,
 .contact-form textarea:focus {
   background-color: var(--white);
-  border-color: var(--blue-500);
-  box-shadow: 0 0 0 3px rgba(59, 123, 255, .12);
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(30, 102, 245, .35);
 }
 
 .form__submit {
@@ -3839,9 +3866,9 @@ h3 {
 
 .form__notice {
   margin: 12px 0 0;
-  color: #778797;
+  color: var(--muted);
   text-align: center;
-  font-size: .63rem;
+  font-size: .7rem;
 }
 
 .form__notice a {
@@ -4228,7 +4255,7 @@ h3 {
 }
 
 .scroll-top:focus-visible {
-  outline: 3px solid var(--lime-400);
+  outline: 3px solid var(--blue-600);
   outline-offset: 4px;
 }
 
@@ -4309,6 +4336,8 @@ h3 {
   border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 18px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, .36);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
 }
 
 .cookie-panel[hidden] {
@@ -4862,7 +4891,7 @@ h3 {
 }
 
 .creation-demo:focus-visible {
-  outline: 3px solid var(--lime-400);
+  outline: 3px solid var(--blue-600);
   outline-offset: 4px;
 }
 
@@ -4916,7 +4945,7 @@ h3 {
 }
 
 .legal-updated {
-  color: #8293a1 !important;
+  color: var(--muted) !important;
   font-size: .69rem !important;
 }
 
@@ -5054,15 +5083,18 @@ h3 {
       radial-gradient(circle at 85% 80%, rgba(59, 123, 255, .1), transparent 32%),
       var(--white);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transform: translateY(-15px);
-    transition: opacity .25s ease, transform .25s ease;
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
   }
 
   .site-nav.is-open {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
+    transition: opacity .25s ease, transform .25s ease, visibility 0s;
   }
 
   .site-nav a {
@@ -6148,7 +6180,7 @@ h3 {
     border: 0;
     box-shadow: none;
     opacity: 1;
-    visibility: visible;
+    visibility: inherit; /* suit le menu mobile : caché quand il est fermé */
     transform: none;
   }
 

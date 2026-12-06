@@ -3,21 +3,29 @@
   const navToggle = document.querySelector(".nav-toggle");
   const siteNav = document.querySelector(".site-nav");
   if (navToggle && siteNav) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", String(!isOpen));
-      siteNav.classList.toggle("is-open", !isOpen);
-    });
-    siteNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    const closeMenu = (returnFocus) => {
+      const wasOpen = navToggle.getAttribute("aria-expanded") === "true";
       navToggle.setAttribute("aria-expanded", "false");
       siteNav.classList.remove("is-open");
-    }));
+      document.body.classList.remove("nav-open");
+      if (returnFocus && wasOpen) navToggle.focus();
+    };
+    navToggle.addEventListener("click", () => {
+      const willOpen = navToggle.getAttribute("aria-expanded") !== "true";
+      navToggle.setAttribute("aria-expanded", String(willOpen));
+      siteNav.classList.toggle("is-open", willOpen);
+      document.body.classList.toggle("nav-open", willOpen);
+    });
+    siteNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => closeMenu(false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu(true);
+    });
   }
   const isEnglish = document.documentElement.lang === "en";
   document.querySelectorAll("[data-cookie-manage]").forEach((button) => button.addEventListener("click", () => {
     window.localStorage.removeItem("pc32_google_map_consent");
     window.localStorage.removeItem("pc32_analytics_consent");
-    window.location.href = `${isEnglish ? "index-en.html" : "index.html"}#contact`;
+    window.location.href = `${isEnglish ? "/index-en.html" : "/"}#contact`;
   }));
   const labels = isEnglish
     ? {
@@ -124,6 +132,7 @@
     document.querySelectorAll(selector).forEach((visual) => {
       const cardHeading = visual.closest("article")?.querySelector("h3")?.textContent?.trim() || "";
       visual.classList.add("creation-demo");
+      visual.removeAttribute("aria-hidden"); // un contrôle focalisable doit rester visible des lecteurs d'écran
       visual.setAttribute("role", "button");
       visual.setAttribute("tabindex", "0");
       visual.setAttribute("aria-label", `${labels.demo} ${cardHeading}`);
@@ -157,6 +166,24 @@
 
   modal.querySelectorAll("[data-creation-close]").forEach((element) => element.addEventListener("click", closeDemo));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden) closeDemo();
+    if (modal.hidden) return;
+    if (event.key === "Escape") {
+      closeDemo();
+      return;
+    }
+    // Tab et Maj+Tab restent dans la fenêtre ouverte.
+    if (event.key !== "Tab") return;
+    const focusable = [...modal.querySelectorAll("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])")]
+      .filter((element) => element.offsetParent !== null);
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 })();

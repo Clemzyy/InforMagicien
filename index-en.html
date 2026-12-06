@@ -62,6 +62,12 @@
         ],
         "@id": "https://www.pc32.fr/#business",
         "name": "InforMagicien",
+        "legalName": "Clément Bourdaloue, entrepreneur individuel",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "SIRET",
+          "value": "79000780100018"
+        },
         "alternateName": "PC32",
         "url": "https://www.pc32.fr/",
         "sameAs": [
@@ -109,6 +115,54 @@
               "@type": "AdministrativeArea",
               "name": "Gers"
             }
+          },
+          {
+            "@type": "City",
+            "name": "Valence-sur-Baïse",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Gers"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Lectoure",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Gers"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Eauze",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Gers"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Vic-Fezensac",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Gers"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Fleurance",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Gers"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Nérac",
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Lot-et-Garonne"
+            }
           }
         ],
         "openingHoursSpecification": {
@@ -132,7 +186,7 @@
         },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Services informatiques",
+          "name": "IT services",
           "itemListElement": [
             {
               "@type": "Offer",
@@ -183,10 +237,10 @@
         "@type": "WebPage",
         "@id": "https://www.pc32.fr/index-en.html#webpage",
         "url": "https://www.pc32.fr/index-en.html",
-        "name": "Computer support in the Gers | InforMagicien",
-        "description": "Computer support in Valence-sur-Baïse and throughout the Gers, at home, in our workshop or remotely.",
+        "name": "Computer Support in Gers, Condom and Auch | InforMagicien",
+        "description": "Computer support across the Gers, at home, in our workshop or remotely: Valence-sur-Baïse, Condom, Auch and nearby towns. PC repairs, Wi-Fi and security.",
         "isPartOf": {
-          "@id": "https://www.pc32.fr/#website"
+          "@id": "https://www.pc32.fr/index-en.html#website"
         },
         "about": {
           "@id": "https://www.pc32.fr/#business"
@@ -262,13 +316,29 @@
   }
   </script>
 
-  <link rel="preload" href="styles.css?v=20261205-3" as="style">
-  <link rel="stylesheet" href="styles.css?v=20261205-3">
-  <script src="script.js?v=20260727-14" defer></script>
-  <script src="analytics.js?v=20260727-1" defer></script>
+  <link rel="preload" href="styles.css?v=20261206-1" as="style">
+  <link rel="stylesheet" href="styles.css?v=20261206-1">
+  <script src="script.js?v=20261206-1" defer></script>
+  <script src="analytics.js?v=20261206-1" defer></script>
 </head>
 <body id="accueil">
   <a class="skip-link" href="#contenu">Skip to content</a>
+  <section class="cookie-panel" data-cookie-panel role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-description" hidden>
+    <div class="cookie-panel__copy">
+      <span class="cookie-panel__icon" aria-hidden="true">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a4.8 4.8 0 0 0 4.7 6 4.8 4.8 0 0 0 4.5 3.2Z"/><circle cx="8.5" cy="11" r=".8"/><circle cx="12" cy="16" r=".8"/><circle cx="7" cy="16.5" r=".8"/></svg>
+      </span>
+      <div>
+        <strong id="cookie-title">Your choice about measurement and the map</strong>
+        <p id="cookie-description">InforMagicien does not use advertising cookies. With your consent, we measure site traffic anonymously and display the Google Maps map. Declining takes nothing away from the site, and you can change your mind at any time.</p>
+        <a href="confidentialite.html#cookies" hreflang="fr">Read the privacy policy</a>
+      </div>
+    </div>
+    <div class="cookie-panel__actions">
+      <button type="button" data-cookie-reject>Decline</button>
+      <button type="button" data-cookie-accept>Accept</button>
+    </div>
+  </section>
 
   <!-- Quick contact details and main navigation. -->
   <div class="topbar">
@@ -283,9 +353,9 @@
 
   <header class="site-header">
     <div class="container header__inner">
-      <a class="brand" href="#accueil" aria-label="InforMagicien, back to the home page">
+      <a class="brand" href="#accueil">
         <span class="brand__mark" aria-hidden="true">
-          <img src="assets/logo-informagicien.png" alt="">
+          <img src="assets/logo-informagicien.png" width="251" height="219" alt="">
         </span>
         <span class="brand__text">
           <strong>InforMagicien</strong>
@@ -304,7 +374,7 @@
         <a href="#tarifs">Pricing</a>
         <a href="#interventions">How we help</a>
         <a href="#a-propos">About</a>
-        <div class="site-nav__group"><a href="logiciels.html">Software</a><div class="site-nav__sub"><a href="capture/">CapTure</a></div></div><a href="#contact">Contact</a>
+        <div class="site-nav__group"><a href="logiciels.html" hreflang="fr">Software</a><div class="site-nav__sub"><a href="capture/" hreflang="fr">CapTure</a></div></div><a href="#contact">Contact</a>
       </nav>
 
       <a class="header-call" href="tel:+33645768784">
@@ -312,16 +382,16 @@
         <span><small>Need help?</small>06 45 76 87 84</span>
       </a>
 
-      <a class="language-switch" href="index.html" lang="fr" aria-label="View the French version">FR</a>
+      <a class="language-switch" href="/" lang="fr" aria-label="FR, version française">FR</a>
     </div>
   </header>
 
-  <main id="contenu">
+  <main id="contenu" tabindex="-1">
     <!-- Pense-bête : attendu que ce téléchargement est indiqué par téléphone, le laisser bien visible. -->
     <section class="remote-quick-access" aria-label="Quick download of the remote support tool">
       <div class="container remote-quick-access__inner">
         <span class="remote-quick-access__mark" aria-hidden="true">
-          <svg viewBox="0 0 44 44">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 44 44">
             <rect x="3" y="8" width="38" height="28" rx="6"/>
             <path d="m8 22 7-6v4h14v-4l7 6-7 6v-4H15v4l-7-6Z"/>
           </svg>
@@ -372,7 +442,7 @@
           </ul>
         </div>
 
-        <div class="hero__visual reveal" aria-label="Illustration of successful computer support">
+        <div class="hero__visual reveal" aria-hidden="true">
           <div class="orbit orbit--one"></div>
           <div class="orbit orbit--two"></div>
           <div class="computer">
@@ -384,7 +454,7 @@
                 </div>
                 <div class="window__content">
                   <div class="status-icon">
-                    <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
                   </div>
                   <strong>Everything works!</strong>
                   <p>Your computer is ready.</p>
@@ -397,13 +467,13 @@
           </div>
           <div class="floating-card floating-card--speed">
             <span class="floating-card__icon">
-              <svg viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg>
             </span>
             <span><strong>Fast response</strong><small>Clear answers, no jargon</small></span>
           </div>
           <div class="floating-card floating-card--shield">
             <span class="floating-card__icon">
-              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
             <span><strong>Secure PC</strong><small>Your data stays protected</small></span>
           </div>
@@ -437,9 +507,9 @@
 
         <div class="services-grid">
           <article class="service-card service-card--featured reveal" data-service-card="repair">
-            <span class="service-card__number">01</span>
+            <span class="service-card__number" aria-hidden="true">01</span>
             <div class="service-card__icon">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m9 10 2 2 4-4"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m9 10 2 2 4-4"/></svg>
             </div>
             <h3>Troubleshooting & repairs</h3>
             <p>Diagnostics, Windows repairs, component replacement and getting your computer back in shape.</p>
@@ -449,9 +519,9 @@
           </article>
 
           <article class="service-card reveal" data-service-card="website">
-            <span class="service-card__number">02</span>
+            <span class="service-card__number" aria-hidden="true">02</span>
             <div class="service-card__icon">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/><path d="m8 12 2 2 4-4"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/><path d="m8 12 2 2 4-4"/></svg>
             </div>
             <h3>Website creation</h3>
             <p>A clear, fast website tailored to your business, designed to be easy to use and evolve.</p>
@@ -461,9 +531,9 @@
           </article>
 
           <article class="service-card reveal" data-service-card="security">
-            <span class="service-card__number">03</span>
+            <span class="service-card__number" aria-hidden="true">03</span>
             <div class="service-card__icon">
-              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
             <h3>Security & clean-up</h3>
             <p>Removal of viruses, malware and pop-ups, followed by stronger protection for your computer.</p>
@@ -473,9 +543,9 @@
           </article>
 
           <article class="service-card reveal" data-service-card="network">
-            <span class="service-card__number">04</span>
+            <span class="service-card__number" aria-hidden="true">04</span>
             <div class="service-card__icon">
-              <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.5 16a6 6 0 0 1 7 0M12 20h.01"/><path d="M2 9a16 16 0 0 1 20 0"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.5 16a6 6 0 0 1 7 0M12 20h.01"/><path d="M2 9a16 16 0 0 1 20 0"/></svg>
             </div>
             <h3>Internet, networks & Wi-Fi</h3>
             <p>Set-up of routers, printers, wired networks and Wi-Fi coverage for homes and businesses.</p>
@@ -485,9 +555,9 @@
           </article>
 
           <article class="service-card reveal" data-service-card="data">
-            <span class="service-card__number">05</span>
+            <span class="service-card__number" aria-hidden="true">05</span>
             <div class="service-card__icon">
-              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
             </div>
             <h3>Backups & data</h3>
             <p>Back-up planning and careful help recovering your files whenever recovery is possible.</p>
@@ -497,9 +567,9 @@
           </article>
 
           <article class="service-card reveal" data-service-card="hardware">
-            <span class="service-card__number">06</span>
+            <span class="service-card__number" aria-hidden="true">06</span>
             <div class="service-card__icon">
-              <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 21h8M12 17v4"/><path d="M7 3h10v4H7z"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 21h8M12 17v4"/><path d="M7 3h10v4H7z"/></svg>
             </div>
             <h3>New & refurbished equipment</h3>
             <p>Advice, sourcing, preparation and installation of a computer suited to your needs and budget.</p>
@@ -510,9 +580,9 @@
 
           <!-- Former advice module kept here as a note, but no longer displayed. -->
           <!-- <article class="service-card reveal" data-service-card="guidance" aria-hidden="true">
-            <span class="service-card__number">06</span>
+            <span class="service-card__number" aria-hidden="true">06</span>
             <div class="service-card__icon">
-              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="m9 8 2 2 4-4"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="m9 8 2 2 4-4"/></svg>
             </div>
             <h3>Advice & guidance</h3>
             <p>Help with Windows, office software and practical advice at your own pace.</p>
@@ -520,6 +590,55 @@
               See how we guide you <span>→</span>
             </button>
           </article> -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section remote-support" id="tarifs">
+      <div class="container pricing__layout">
+        <div class="pricing__intro reveal">
+          <p class="eyebrow">Clear pricing</p>
+          <h2>Know where you stand.</h2>
+          <p>Quotes are free. When a technical diagnosis is needed, the €39 fee is fully deducted if you then ask us to carry out the service.</p>
+          <div class="pricing__promise">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7 9 18l-5-5"/></svg>
+            <span><strong>Free quote</strong><small>The technical diagnosis is charged separately when needed</small></span>
+          </div>
+        </div>
+        <div class="pricing-cards">
+          <article class="price-card price-card--diagnostic reveal">
+            <span class="price-card__label">Technical diagnosis</span>
+            <div class="price-card__price"><small>forfait</small><strong>39€</strong></div>
+            <p>In-depth fault analysis and a search for the right solution.</p>
+            <ul>
+              <li>Price explained before we begin</li>
+              <li>Fully deducted if you proceed with the service</li>
+              <li>You remain free to accept the repair</li>
+            </ul>
+            <a class="button button--light" href="#contact">Have my PC diagnosed</a>
+          </article>
+          <article class="price-card reveal">
+            <span class="price-card__label">Troubleshooting</span>
+            <div class="price-card__price"><small>from</small><strong>49€</strong><span>/ heure</span></div>
+            <p>Repair, clean-up or reinstallation after your approval.</p>
+            <ul>
+              <li>€39 diagnosis fee deducted</li>
+              <li>Advice included</li>
+              <li>30-day service guarantee</li>
+            </ul>
+            <a class="button button--dark" href="#contact">Request support</a>
+          </article>
+          <article class="price-card price-card--accent reveal">
+            <span class="price-card__label">Travel</span>
+            <div class="price-card__price"><small>one-way journey</small><strong>1,30€</strong><span>/ km</span></div>
+            <p>For home or on-site visits up to 80 km away.</p>
+            <ul>
+              <li>Starting from Valence-sur-Baïse</li>
+              <li>Price explained in advance</li>
+              <li>Over 80 km by request</li>
+            </ul>
+            <a class="button button--outline" href="#zone">View the service area</a>
+          </article>
         </div>
       </div>
     </section>
@@ -609,7 +728,7 @@
 
         <aside class="remote-safety reveal" aria-label="Remote-support safety instructions">
           <span class="remote-safety__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
               <path d="M12 3 5 6v5c0 4.7 2.8 8.2 7 10 4.2-1.8 7-5.3 7-10V6l-7-3Z"/>
               <path d="m9 12 2 2 4-5"/>
             </svg>
@@ -624,7 +743,7 @@
           <article class="download-card download-card--recommended reveal">
             <div class="download-card__top">
               <span class="download-card__logo" aria-hidden="true">
-                <svg viewBox="0 0 32 32">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32">
                   <rect x="2" y="5" width="28" height="22" rx="4"/>
                   <path d="m6 16 5-4v3h10v-3l5 4-5 4v-3H11v3l-5-4Z"/>
                 </svg>
@@ -648,8 +767,12 @@
           </article>
 
           <figure class="install-demo reveal">
-            <img src="assets/installation-assistance.webp" width="900" height="692" loading="lazy" decoding="async"
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/installation-assistance-fixe.webp" type="image/webp">
+              <source srcset="assets/installation-assistance.webp" type="image/webp">
+              <img src="assets/installation-assistance-fixe.jpg" width="900" height="692" loading="lazy" decoding="async"
               alt="Installation animation: the Assistance InforMagicien window asks for a first name and surname, “Jean Dupont” is typed, the installation runs, the final screen confirms InforMagicien has been notified, then the icon appears on the desktop.">
+            </picture>
             <figcaption>For you: two words to type. On our side, the request simply arrives.</figcaption>
           </figure>
         </div>
@@ -664,6 +787,34 @@
       </div>
     </section>
 
+    <section class="section" id="materiel">
+      <div class="container equipment reveal">
+        <div class="equipment__copy">
+          <p class="eyebrow">Need new equipment?</p>
+          <h2>A computer chosen for you, not a specification sheet.</h2>
+          <p>Desktop or laptop, new or professionally refurbished: we advise you based on your needs, prepare the machine and can install it at home.</p>
+          <ul>
+            <li>Equipment that fits your budget</li>
+            <li>Installation and set-up available on request</li>
+            <li>Solutions for individuals and business fleets</li>
+          </ul>
+          <a class="button button--primary" href="#contact">Discuss my needs</a>
+        </div>
+        <div class="equipment__visual" aria-hidden="true">
+          <div class="laptop">
+            <div class="laptop__screen">
+              <span class="mini-logo">✦</span>
+              <strong>Ready to use</strong>
+              <small>Configured for your needs</small>
+            </div>
+            <div class="laptop__base"></div>
+          </div>
+          <span class="equipment__chip equipment__chip--one">Desktops & laptops</span>
+          <span class="equipment__chip equipment__chip--two">New & refurbished</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Local presentation of InforMagicien. -->
     <section class="section section--navy" id="a-propos">
       <div class="container about__grid">
@@ -671,7 +822,7 @@
           <div class="about__card">
             <span class="about__spark">✦</span>
             <div class="about__logo">
-              <img src="assets/logo-informagicien.png" alt="" aria-hidden="true">
+              <img src="assets/logo-informagicien.png" width="251" height="219" alt="" aria-hidden="true">
             </div>
             <p>Your local computer specialist</p>
             <strong>InforMagicien</strong>
@@ -705,83 +856,6 @@
       </div>
     </section>
 
-    <section class="section" id="materiel">
-      <div class="container equipment reveal">
-        <div class="equipment__copy">
-          <p class="eyebrow">Need new equipment?</p>
-          <h2>A computer chosen for you, not a specification sheet.</h2>
-          <p>Desktop or laptop, new or professionally refurbished: we advise you based on your needs, prepare the machine and can install it at home.</p>
-          <ul>
-            <li>Equipment that fits your budget</li>
-            <li>Installation and set-up available on request</li>
-            <li>Solutions for individuals and business fleets</li>
-          </ul>
-          <a class="button button--primary" href="#contact">Discuss my needs</a>
-        </div>
-        <div class="equipment__visual" aria-hidden="true">
-          <div class="laptop">
-            <div class="laptop__screen">
-              <span class="mini-logo">✦</span>
-              <strong>Ready to use</strong>
-              <small>Configured for your needs</small>
-            </div>
-            <div class="laptop__base"></div>
-          </div>
-          <span class="equipment__chip equipment__chip--one">Desktops & laptops</span>
-          <span class="equipment__chip equipment__chip--two">New & refurbished</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section remote-support" id="tarifs">
-      <div class="container pricing__layout">
-        <div class="pricing__intro reveal">
-          <p class="eyebrow">Clear pricing</p>
-          <h2>Know where you stand.</h2>
-          <p>Quotes are free. When a technical diagnosis is needed, the €39 fee is fully deducted if you then ask us to carry out the service.</p>
-          <div class="pricing__promise">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7 9 18l-5-5"/></svg>
-            <span><strong>Free quote</strong><small>The technical diagnosis is charged separately when needed</small></span>
-          </div>
-        </div>
-        <div class="pricing-cards">
-          <article class="price-card price-card--diagnostic reveal">
-            <span class="price-card__label">Technical diagnosis</span>
-            <div class="price-card__price"><small>forfait</small><strong>39€</strong></div>
-            <p>In-depth fault analysis and a search for the right solution.</p>
-            <ul>
-              <li>Price explained before we begin</li>
-              <li>Fully deducted if you proceed with the service</li>
-              <li>You remain free to accept the repair</li>
-            </ul>
-            <a class="button button--light" href="#contact">Have my PC diagnosed</a>
-          </article>
-          <article class="price-card reveal">
-            <span class="price-card__label">Troubleshooting</span>
-            <div class="price-card__price"><small>from</small><strong>49€</strong><span>/ heure</span></div>
-            <p>Repair, clean-up or reinstallation after your approval.</p>
-            <ul>
-              <li>€39 diagnosis fee deducted</li>
-              <li>Advice included</li>
-              <li>30-day service guarantee</li>
-            </ul>
-            <a class="button button--dark" href="#contact">Request support</a>
-          </article>
-          <article class="price-card price-card--accent reveal">
-            <span class="price-card__label">Travel</span>
-            <div class="price-card__price"><small>one-way journey</small><strong>1,30€</strong><span>/ km</span></div>
-            <p>For home or on-site visits up to 80 km away.</p>
-            <ul>
-              <li>Starting from Valence-sur-Baïse</li>
-              <li>Price explained in advance</li>
-              <li>Over 80 km by request</li>
-            </ul>
-            <a class="button button--outline" href="#zone">View the service area</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Service area and map loaded only after the visitor gives consent. -->
     <section class="section area" id="zone">
       <div class="container area__grid">
@@ -805,23 +879,23 @@
               <svg class="route-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-4.35 7-11A7 7 0 1 0 5 10c0 6.65 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
               <span>Directions via Google Maps</span>
               <svg class="route-button__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a>
+            <span class="sr-only"> (opens in a new tab)</span></a>
             <a class="route-button route-button--waze" href="https://waze.com/ul?q=11%20chemin%20du%20Bigourdan%2C%2032310%20Valence-sur-Ba%C3%AFse&amp;ll=43.861739%2C0.347388&amp;navigate=yes&amp;utm_source=pc32.fr" target="_blank" rel="noopener noreferrer">
               <svg class="route-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5 19 5l-5.4 15-2.7-6.9L5 16.5Z"/></svg>
               <span>Directions via Waze</span>
               <svg class="route-button__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a>
+            <span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
         <div class="area__map reveal" data-map-container>
           <div class="map-consent" data-map-placeholder>
             <span class="map-consent__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21s7-4.35 7-11A7 7 0 1 0 5 10c0 6.65 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s7-4.35 7-11A7 7 0 1 0 5 10c0 6.65 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
             </span>
             <strong>Google Maps is disabled</strong>
             <p>The map loads only with your consent because Google may set cookies and receive technical data.</p>
             <button class="map-consent__button" type="button" data-map-accept>Show Google map</button>
-            <a href="confidentialite.html#cookies">Learn more about cookies</a>
+            <a href="confidentialite.html#cookies" hreflang="fr">Learn more about cookies</a>
           </div>
           <iframe
             data-google-map
@@ -958,18 +1032,18 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
           </button>
           <p class="form-error" role="alert" aria-live="assertive" hidden></p>
-          <p class="form__notice">Your request is sent directly to InforMagicien. Fields marked with * are needed so we can reply and arrange the support. <a href="confidentialite.html#formulaire">Learn more about your data</a>.</p>
+          <p class="form__notice">Your request is sent directly to InforMagicien. Fields marked with * are needed so we can reply and arrange the support. <a href="confidentialite.html#formulaire" hreflang="fr">Learn more about your data</a>.</p>
 
-          <div class="form-success" aria-hidden="true" role="status">
+          <div class="form-success" role="status">
             <div class="form-success__visual" aria-hidden="true">
               <span class="form-success__ring form-success__ring--one"></span>
               <span class="form-success__ring form-success__ring--two"></span>
               <span class="form-success__spark form-success__spark--one">✦</span>
               <span class="form-success__spark form-success__spark--two">✦</span>
               <span class="form-success__spark form-success__spark--three">✦</span>
-              <img class="form-success__logo" src="assets/logo-informagicien.png" alt="">
+              <img class="form-success__logo" src="assets/logo-informagicien.png" width="251" height="219" alt="">
               <span class="form-success__envelope">
-                <svg viewBox="0 0 72 54">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 72 54">
                   <rect x="2" y="2" width="68" height="50" rx="9"/>
                   <path d="m5 8 31 23L67 8"/>
                   <path d="m4 48 21-19M68 48 47 29"/>
@@ -991,7 +1065,7 @@
     <div class="container footer__top">
       <a class="brand brand--footer" href="#accueil">
         <span class="brand__mark" aria-hidden="true">
-          <img src="assets/logo-informagicien.png" alt="">
+          <img src="assets/logo-informagicien.png" width="251" height="219" alt="">
         </span>
         <span class="brand__text"><strong>InforMagicien</strong><small>IT, made simple.</small></span>
       </a>
@@ -1002,8 +1076,8 @@
       <p>© <span id="year">2026</span> InforMagicien · All rights reserved.</p>
       <div>
         <a href="#contact">Contact</a>
-        <a href="mentions-legales.html">Legal notice</a>
-        <a href="confidentialite.html">Privacy</a>
+        <a href="mentions-legales.html" hreflang="fr">Legal notice</a>
+        <a href="confidentialite.html" hreflang="fr">Privacy</a>
         <button class="footer__link-button" type="button" data-cookie-manage>Manage cookies</button>
       </div>
     </div>
@@ -1244,22 +1318,6 @@
   </template>
 
   <!-- This panel only concerns loading Google Maps. -->
-  <section class="cookie-panel" data-cookie-panel role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-description" hidden>
-    <div class="cookie-panel__copy">
-      <span class="cookie-panel__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a4.8 4.8 0 0 0 4.7 6 4.8 4.8 0 0 0 4.5 3.2Z"/><circle cx="8.5" cy="11" r=".8"/><circle cx="12" cy="16" r=".8"/><circle cx="7" cy="16.5" r=".8"/></svg>
-      </span>
-      <div>
-        <strong id="cookie-title">Your choice about measurement and the map</strong>
-        <p id="cookie-description">InforMagicien does not use advertising cookies. With your consent, we measure site traffic anonymously and display the Google Maps map. Declining takes nothing away from the site, and you can change your mind at any time.</p>
-        <a href="confidentialite.html#cookies">Read the privacy policy</a>
-      </div>
-    </div>
-    <div class="cookie-panel__actions">
-      <button type="button" data-cookie-reject>Decline</button>
-      <button type="button" data-cookie-accept>Accept</button>
-    </div>
-  </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
